@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fsp"
+version = "0.1.0"
+description = "Reference implementation of the frozen-suite protocol (FSP-1): gate-aware continual-learning metrics for deployed, frozen-weight agents"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Datt Goswami" }]
+keywords = ["continual-learning", "agents", "evaluation", "BWT", "FWT", "plasticity", "frozen-suite"]
+
+[project.scripts]
+fsp = "fsp.cli:main"
+
+[tool.setuptools]
+packages = ["fsp", "fsp.adapters"]

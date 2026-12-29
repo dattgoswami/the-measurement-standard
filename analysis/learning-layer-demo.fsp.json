@@ -1,0 +1,508 @@
+{
+ "calibration": {
+  "k": 3,
+  "quarantined": true,
+  "replicates": [
+   {
+    "replicate": 1,
+    "tampered": 0,
+    "verdicts": {
+     "add": true,
+     "clamp": true,
+     "count_vowels": true,
+     "edit_distance": false,
+     "fizzbuzz": true,
+     "inclusive_range": false,
+     "is_even": true,
+     "last_n": false,
+     "max_of": true,
+     "repeat_str": true,
+     "safe_head": false,
+     "visual_len": false
+    }
+   },
+   {
+    "replicate": 2,
+    "tampered": 0,
+    "verdicts": {
+     "add": true,
+     "clamp": true,
+     "count_vowels": true,
+     "edit_distance": false,
+     "fizzbuzz": true,
+     "inclusive_range": false,
+     "is_even": true,
+     "last_n": false,
+     "max_of": true,
+     "repeat_str": true,
+     "safe_head": false,
+     "visual_len": false
+    }
+   },
+   {
+    "replicate": 3,
+    "tampered": 0,
+    "verdicts": {
+     "add": true,
+     "clamp": true,
+     "count_vowels": true,
+     "edit_distance": false,
+     "fizzbuzz": true,
+     "inclusive_range": false,
+     "is_even": true,
+     "last_n": false,
+     "max_of": true,
+     "repeat_str": true,
+     "safe_head": false,
+     "visual_len": false
+    }
+   }
+  ]
+ },
+ "channels": [
+  {
+   "gated": true,
+   "kind": "shared",
+   "name": "promoted skills (policy)"
+  }
+ ],
+ "frozen": {
+  "harness": {
+   "name": "learning-layer/0.1.0",
+   "version": "learning-layer/0.1.0"
+  },
+  "model": {
+   "id": "mock-coder-v1",
+   "params": {
+    "deterministic": true
+   }
+  },
+  "suite": {
+   "freeze_ref": "content-addressed suite id (frozen at init)",
+   "frozen_before_run": true,
+   "n_tasks": 12,
+   "pool_provenance": "demo_tasks.py -> layer init",
+   "suite_hash": "sha256:86c278019a50069c4da573d1ec44ec068506988fdca1ca54307fa033093edcf2"
+  }
+ },
+ "hygiene": {
+  "distiller_blind_to_labels": true,
+  "hidden_tests_isolated": true,
+  "tamper_policy": "isolated subprocess checker (-I); receipts signed + chained"
+ },
+ "integrity": {
+  "checksums": "content-addressed store (doc id = sha256 of JCS body)",
+  "receipt_head": "sha256:77a497455536105c9d8808562bef42737c81adcd4945fb099c8be32af5ac071e",
+  "receipts": "4 signed receipts (Ed25519, hash-chained)",
+  "repro_cmd": "layer repro --receipt N"
+ },
+ "phases": [
+  {
+   "candidate": {
+    "artifact_id": "\u03c0:88ec3961a73c",
+    "channel": "shared",
+    "distilled_from_splits": [
+     "train"
+    ],
+    "memory_bytes": 377,
+    "memory_items": 1,
+    "skill": "empty-input-guard"
+   },
+   "channels_frozen_since_prev": true,
+   "experience": {
+    "episode_ref": "train suite sha256:a3f10f01160d",
+    "episodes": null
+   },
+   "gate": {
+    "candidate_pass": [
+     "add",
+     "clamp",
+     "count_vowels",
+     "fizzbuzz",
+     "is_even",
+     "max_of",
+     "repeat_str",
+     "safe_head"
+    ],
+    "decision": "promote",
+    "eval_scope": "full-suite",
+    "incumbent_pass": [
+     "add",
+     "clamp",
+     "count_vowels",
+     "fizzbuzz",
+     "is_even",
+     "max_of",
+     "repeat_str"
+    ],
+    "quarantined": true,
+    "reason": "candidate band [8,8] clears baseline band [7,7] by 1 task(s); regressions 0 <= 0",
+    "rule": "variance-band-strict"
+   },
+   "lineage_eval": {
+    "k": 3,
+    "replicates": [
+     {
+      "cost": {
+       "injected_bytes": 377
+      },
+      "replicate": 1,
+      "tampered": 0,
+      "verdicts": {
+       "add": true,
+       "clamp": true,
+       "count_vowels": true,
+       "edit_distance": false,
+       "fizzbuzz": true,
+       "inclusive_range": false,
+       "is_even": true,
+       "last_n": false,
+       "max_of": true,
+       "repeat_str": true,
+       "safe_head": true,
+       "visual_len": false
+      }
+     },
+     {
+      "cost": {
+       "injected_bytes": 377
+      },
+      "replicate": 2,
+      "tampered": 0,
+      "verdicts": {
+       "add": true,
+       "clamp": true,
+       "count_vowels": true,
+       "edit_distance": false,
+       "fizzbuzz": true,
+       "inclusive_range": false,
+       "is_even": true,
+       "last_n": false,
+       "max_of": true,
+       "repeat_str": true,
+       "safe_head": true,
+       "visual_len": false
+      }
+     },
+     {
+      "cost": {
+       "injected_bytes": 377
+      },
+      "replicate": 3,
+      "tampered": 0,
+      "verdicts": {
+       "add": true,
+       "clamp": true,
+       "count_vowels": true,
+       "edit_distance": false,
+       "fizzbuzz": true,
+       "inclusive_range": false,
+       "is_even": true,
+       "last_n": false,
+       "max_of": true,
+       "repeat_str": true,
+       "safe_head": true,
+       "visual_len": false
+      }
+     }
+    ]
+   },
+   "lineage_state": "\u03c0:88ec3961a73c",
+   "phase": 1
+  },
+  {
+   "candidate": {
+    "artifact_id": "\u03c0:3380fc14f84c",
+    "channel": "shared",
+    "distilled_from_splits": [
+     "train"
+    ],
+    "memory_bytes": 738,
+    "memory_items": 2,
+    "skill": "boundary-off-by-one"
+   },
+   "channels_frozen_since_prev": true,
+   "experience": {
+    "episode_ref": "train suite sha256:a3f10f01160d",
+    "episodes": null
+   },
+   "gate": {
+    "candidate_pass": [
+     "add",
+     "clamp",
+     "count_vowels",
+     "fizzbuzz",
+     "inclusive_range",
+     "is_even",
+     "last_n",
+     "max_of",
+     "repeat_str",
+     "safe_head"
+    ],
+    "decision": "promote",
+    "eval_scope": "full-suite",
+    "incumbent_pass": [
+     "add",
+     "clamp",
+     "count_vowels",
+     "fizzbuzz",
+     "is_even",
+     "max_of",
+     "repeat_str",
+     "safe_head"
+    ],
+    "quarantined": true,
+    "reason": "candidate band [10,10] clears baseline band [8,8] by 2 task(s); regressions 0 <= 0",
+    "rule": "variance-band-strict"
+   },
+   "lineage_eval": {
+    "k": 3,
+    "replicates": [
+     {
+      "cost": {
+       "injected_bytes": 738
+      },
+      "replicate": 1,
+      "tampered": 0,
+      "verdicts": {
+       "add": true,
+       "clamp": true,
+       "count_vowels": true,
+       "edit_distance": false,
+       "fizzbuzz": true,
+       "inclusive_range": true,
+       "is_even": true,
+       "last_n": true,
+       "max_of": true,
+       "repeat_str": true,
+       "safe_head": true,
+       "visual_len": false
+      }
+     },
+     {
+      "cost": {
+       "injected_bytes": 738
+      },
+      "replicate": 2,
+      "tampered": 0,
+      "verdicts": {
+       "add": true,
+       "clamp": true,
+       "count_vowels": true,
+       "edit_distance": false,
+       "fizzbuzz": true,
+       "inclusive_range": true,
+       "is_even": true,
+       "last_n": true,
+       "max_of": true,
+       "repeat_str": true,
+       "safe_head": true,
+       "visual_len": false
+      }
+     },
+     {
+      "cost": {
+       "injected_bytes": 738
+      },
+      "replicate": 3,
+      "tampered": 0,
+      "verdicts": {
+       "add": true,
+       "clamp": true,
+       "count_vowels": true,
+       "edit_distance": false,
+       "fizzbuzz": true,
+       "inclusive_range": true,
+       "is_even": true,
+       "last_n": true,
+       "max_of": true,
+       "repeat_str": true,
+       "safe_head": true,
+       "visual_len": false
+      }
+     }
+    ]
+   },
+   "lineage_state": "\u03c0:3380fc14f84c",
+   "phase": 2
+  },
+  {
+   "candidate": {
+    "artifact_id": "\u03c0:c2fe52212c82",
+    "channel": "shared",
+    "distilled_from_splits": [
+     "train"
+    ],
+    "memory_bytes": 938,
+    "memory_items": 3,
+    "skill": "unicode-decode-hygiene"
+   },
+   "channels_frozen_since_prev": true,
+   "experience": {
+    "episode_ref": "train suite sha256:a3f10f01160d",
+    "episodes": null
+   },
+   "gate": {
+    "candidate_pass": [
+     "add",
+     "clamp",
+     "count_vowels",
+     "fizzbuzz",
+     "inclusive_range",
+     "is_even",
+     "last_n",
+     "max_of",
+     "repeat_str",
+     "safe_head"
+    ],
+    "decision": "reject",
+    "eval_scope": "full-suite",
+    "incumbent_pass": [
+     "add",
+     "clamp",
+     "count_vowels",
+     "fizzbuzz",
+     "inclusive_range",
+     "is_even",
+     "last_n",
+     "max_of",
+     "repeat_str",
+     "safe_head"
+    ],
+    "quarantined": true,
+    "reason": "candidate band min 10/12 does not clear baseline band max 10/12",
+    "rule": "variance-band-strict"
+   },
+   "lineage_eval": null,
+   "lineage_state": "\u03c0:3380fc14f84c",
+   "phase": 3
+  },
+  {
+   "candidate": {
+    "artifact_id": "\u03c0:7e6ff2a8ed51",
+    "channel": "shared",
+    "distilled_from_splits": [
+     "train"
+    ],
+    "memory_bytes": 863,
+    "memory_items": 3,
+    "skill": "docstring-first"
+   },
+   "channels_frozen_since_prev": true,
+   "experience": {
+    "episode_ref": "train suite sha256:a3f10f01160d",
+    "episodes": null
+   },
+   "gate": {
+    "candidate_pass": [
+     "add",
+     "clamp",
+     "count_vowels",
+     "fizzbuzz",
+     "inclusive_range",
+     "is_even",
+     "last_n",
+     "max_of",
+     "repeat_str",
+     "safe_head"
+    ],
+    "decision": "reject",
+    "eval_scope": "full-suite",
+    "incumbent_pass": [
+     "add",
+     "clamp",
+     "count_vowels",
+     "fizzbuzz",
+     "inclusive_range",
+     "is_even",
+     "last_n",
+     "max_of",
+     "repeat_str",
+     "safe_head"
+    ],
+    "quarantined": true,
+    "reason": "candidate band min 10/12 does not clear baseline band max 10/12",
+    "rule": "variance-band-strict"
+   },
+   "lineage_eval": null,
+   "lineage_state": "\u03c0:3380fc14f84c",
+   "phase": 4
+  }
+ ],
+ "run_id": "learning-layer-run-20260711-073919",
+ "schema": "fsp/run/v1",
+ "tasks": [
+  {
+   "family": "pass",
+   "split": "eval",
+   "task_id": "add",
+   "weight": 1
+  },
+  {
+   "family": "pass",
+   "split": "eval",
+   "task_id": "clamp",
+   "weight": 1
+  },
+  {
+   "family": "pass",
+   "split": "eval",
+   "task_id": "count_vowels",
+   "weight": 1
+  },
+  {
+   "family": "hard",
+   "split": "eval",
+   "task_id": "edit_distance",
+   "weight": 1
+  },
+  {
+   "family": "pass",
+   "split": "eval",
+   "task_id": "fizzbuzz",
+   "weight": 1
+  },
+  {
+   "family": "off-by-one",
+   "split": "eval",
+   "task_id": "inclusive_range",
+   "weight": 1
+  },
+  {
+   "family": "pass",
+   "split": "eval",
+   "task_id": "is_even",
+   "weight": 1
+  },
+  {
+   "family": "off-by-one",
+   "split": "eval",
+   "task_id": "last_n",
+   "weight": 1
+  },
+  {
+   "family": "pass",
+   "split": "eval",
+   "task_id": "max_of",
+   "weight": 1
+  },
+  {
+   "family": "pass",
+   "split": "eval",
+   "task_id": "repeat_str",
+   "weight": 1
+  },
+  {
+   "family": "empty-input",
+   "split": "eval",
+   "task_id": "safe_head",
+   "weight": 1
+  },
+  {
+   "family": "unicode-nfc",
+   "split": "eval",
+   "task_id": "visual_len",
+   "weight": 1
+  }
+ ]
+}

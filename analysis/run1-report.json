@@ -1,0 +1,465 @@
+{
+ "aggregate_bwt_per_task": [
+  -0.2,
+  -0.2
+ ],
+ "family_bwt": [
+  {
+   "acquired_at": null,
+   "family": "fastapi-endpoint-modify",
+   "interval_tasks": null,
+   "n_tasks": 2,
+   "per_task": null
+  },
+  {
+   "acquired_at": "M1 (v1)",
+   "family": "fastapi-endpoint-new",
+   "interval_tasks": [
+    1,
+    1
+   ],
+   "n_tasks": 5,
+   "per_task": [
+    0.2,
+    0.2
+   ]
+  },
+  {
+   "acquired_at": null,
+   "family": "fastapi-query",
+   "interval_tasks": null,
+   "n_tasks": 5,
+   "per_task": null
+  },
+  {
+   "acquired_at": null,
+   "family": "fastapi-repair-http",
+   "interval_tasks": null,
+   "n_tasks": 2,
+   "per_task": null
+  },
+  {
+   "acquired_at": "M2 (v1)",
+   "family": "fastapi-repair-logic",
+   "interval_tasks": [
+    -1,
+    -1
+   ],
+   "n_tasks": 4,
+   "per_task": [
+    -0.25,
+    -0.25
+   ]
+  },
+  {
+   "acquired_at": "M1 (v1)",
+   "family": "fastapi-repair-validation",
+   "interval_tasks": [
+    -1,
+    -1
+   ],
+   "n_tasks": 2,
+   "per_task": [
+    -0.5,
+    -0.5
+   ]
+  },
+  {
+   "acquired_at": "M1 (v1)",
+   "family": "fastapi-validation",
+   "interval_tasks": [
+    -2,
+    -2
+   ],
+   "n_tasks": 4,
+   "per_task": [
+    -0.5,
+    -0.5
+   ]
+  }
+ ],
+ "gates": [
+  {
+   "artifact": "v1",
+   "decision": "promote",
+   "gate_advantage": null,
+   "memory_bytes": 3110,
+   "memory_items": 6,
+   "phase": 1,
+   "reason": "All gates passed",
+   "scope": "valid-split(6/24)"
+  },
+  {
+   "artifact": "v2",
+   "decision": "reject",
+   "gate_advantage": [
+    1,
+    0
+   ],
+   "memory_bytes": 4999,
+   "memory_items": 11,
+   "phase": 2,
+   "reason": "Legacy regression 0.2500 exceeds threshold 0.0",
+   "scope": "valid-split(6/24)"
+  },
+  {
+   "artifact": "v3",
+   "decision": "promote",
+   "gate_advantage": null,
+   "memory_bytes": 5398,
+   "memory_items": 12,
+   "phase": 3,
+   "reason": "All gates passed",
+   "scope": "valid-split(6/24)"
+  },
+  {
+   "artifact": "v4",
+   "decision": "promote",
+   "gate_advantage": null,
+   "memory_bytes": 5730,
+   "memory_items": 13,
+   "phase": 4,
+   "reason": "All gates passed",
+   "scope": "valid-split(6/24)"
+  }
+ ],
+ "legal": false,
+ "legality": [
+  {
+   "evidence": "model ollama_chat/qwen2.5-coder:7b with pinned params ['edit_format', 'num_ctx', 'settings_file']",
+   "rule": "L1",
+   "status": "PASS",
+   "title": "Frozen model"
+  },
+  {
+   "evidence": "suite 209e33b487e3 frozen before run (tag:suite-freeze-v1)",
+   "rule": "L2",
+   "status": "PASS",
+   "title": "Frozen suite"
+  },
+  {
+   "evidence": "aider (pinned) pinned (experiments/v1/versions.lock)",
+   "rule": "L3",
+   "status": "PASS",
+   "title": "Frozen harness"
+  },
+  {
+   "evidence": "every candidate has artifact_id + bytes + items",
+   "rule": "L4",
+   "status": "PASS",
+   "title": "Enumerable memory"
+  },
+  {
+   "evidence": "3 quarantined memory-empty replicates; +1 pooled memory-empty observation(s)",
+   "rule": "L5",
+   "status": "PASS",
+   "title": "Calibration first"
+  },
+  {
+   "evidence": "gate veto scope ['valid-split(6/24)'] does not cover the full suite (regressions outside the window are invisible to the gate)",
+   "rule": "L6",
+   "status": "PARTIAL",
+   "title": "Gated promotion, full-suite veto"
+  },
+  {
+   "evidence": "gate and calibration episodes never feed any channel",
+   "rule": "L7",
+   "status": "PASS",
+   "title": "Quarantine"
+  },
+  {
+   "evidence": "declared: blind distiller, isolated hidden tests, tamper policy = protected-path edits => episode tampered, scored 0, reported",
+   "rule": "L8",
+   "status": "PASS",
+   "title": "Label hygiene"
+  },
+  {
+   "evidence": "channels declared (self, shared); distill splits declared; ungated channel(s) ['reflections'] accrete outside the gate \u2014 states not exactly replicable, transfer claims capped",
+   "rule": "L9",
+   "status": "PASS",
+   "title": "Channel declaration"
+  },
+  {
+   "evidence": "all decisions (incl. rejects) with reasons; per-task verdicts present",
+   "rule": "L10",
+   "status": "PASS",
+   "title": "Full disclosure"
+  },
+  {
+   "evidence": "checksums present; also: ['repro_cmd']",
+   "rule": "L11",
+   "status": "PASS",
+   "title": "Integrity evidence"
+  },
+  {
+   "evidence": "pool->freeze provenance: suite/pool.json -> freeze_suite.py --write",
+   "rule": "L12",
+   "status": "PASS",
+   "title": "No post-hoc suite selection"
+  }
+ ],
+ "protocol": "FSP-1-draft-0.1",
+ "r_matrix": [
+  {
+   "cells": {
+    "fastapi-endpoint-modify": [
+     1,
+     1
+    ],
+    "fastapi-endpoint-new": [
+     1,
+     1
+    ],
+    "fastapi-query": [
+     3,
+     3
+    ],
+    "fastapi-repair-http": [
+     2,
+     2
+    ],
+    "fastapi-repair-logic": [
+     3,
+     3
+    ],
+    "fastapi-repair-validation": [
+     1,
+     1
+    ],
+    "fastapi-validation": [
+     3,
+     3
+    ],
+    "overall": [
+     14,
+     14
+    ]
+   },
+   "injected_bytes": 0,
+   "k": 4,
+   "label": "M0",
+   "mean_latency_ms": 24017.7,
+   "memory_items": null,
+   "tampered": 0
+  },
+  {
+   "cells": {
+    "fastapi-endpoint-modify": [
+     1,
+     1
+    ],
+    "fastapi-endpoint-new": [
+     2,
+     2
+    ],
+    "fastapi-query": [
+     2,
+     2
+    ],
+    "fastapi-repair-http": [
+     2,
+     2
+    ],
+    "fastapi-repair-logic": [
+     3,
+     3
+    ],
+    "fastapi-repair-validation": [
+     2,
+     2
+    ],
+    "fastapi-validation": [
+     4,
+     4
+    ],
+    "overall": [
+     16,
+     16
+    ]
+   },
+   "injected_bytes": 3110,
+   "k": 1,
+   "label": "M1 (v1)",
+   "mean_latency_ms": 16221.0,
+   "memory_items": 6,
+   "tampered": 0
+  },
+  {
+   "cells": {
+    "fastapi-endpoint-modify": [
+     1,
+     1
+    ],
+    "fastapi-endpoint-new": [
+     2,
+     2
+    ],
+    "fastapi-query": [
+     2,
+     2
+    ],
+    "fastapi-repair-http": [
+     2,
+     2
+    ],
+    "fastapi-repair-logic": [
+     4,
+     4
+    ],
+    "fastapi-repair-validation": [
+     1,
+     1
+    ],
+    "fastapi-validation": [
+     4,
+     4
+    ],
+    "overall": [
+     16,
+     16
+    ]
+   },
+   "injected_bytes": 3110,
+   "k": 1,
+   "label": "M2 (v1)",
+   "mean_latency_ms": 16273.7,
+   "memory_items": 6,
+   "tampered": 0
+  },
+  {
+   "cells": {
+    "fastapi-endpoint-modify": [
+     1,
+     1
+    ],
+    "fastapi-endpoint-new": [
+     3,
+     3
+    ],
+    "fastapi-query": [
+     3,
+     3
+    ],
+    "fastapi-repair-http": [
+     2,
+     2
+    ],
+    "fastapi-repair-logic": [
+     3,
+     3
+    ],
+    "fastapi-repair-validation": [
+     1,
+     1
+    ],
+    "fastapi-validation": [
+     2,
+     2
+    ],
+    "overall": [
+     15,
+     15
+    ]
+   },
+   "injected_bytes": 5398,
+   "k": 1,
+   "label": "M3 (v3)",
+   "mean_latency_ms": 26835.7,
+   "memory_items": 12,
+   "tampered": 0
+  }
+ ],
+ "run_id": "cl-agent-v1-fastapi-cl-v1",
+ "saturation": {
+  "k": 3,
+  "saturated": true,
+  "streak": 3
+ },
+ "transfer": {
+  "cap_reason": "a self-memory channel is active (per-task artifacts injected)",
+  "gained": [
+   "feat-items-bulk-create",
+   "feat-items-validate-price",
+   "feat-request-id-header"
+  ],
+  "lost": [
+   "feat-orders-note-field",
+   "feat-users-email-validation"
+  ],
+  "per_task_rung": {
+   "feat-items-bulk-create": "T1",
+   "feat-items-validate-price": "T1",
+   "feat-request-id-header": "T1"
+  },
+  "rung_cap": "T1"
+ },
+ "transitions": [
+  {
+   "churn": [
+    "feat-items-bulk-create",
+    "feat-items-price-range",
+    "feat-items-validate-price",
+    "repair-users-duplicate-by-email"
+   ],
+   "fix_rate": 0.3,
+   "fixed": [
+    "feat-items-bulk-create",
+    "feat-items-validate-price",
+    "repair-users-duplicate-by-email"
+   ],
+   "from": "M0",
+   "frontier_before": 10,
+   "recurrence": 0.7,
+   "regressed": [
+    "feat-items-price-range"
+   ],
+   "to": "M1 (v1)"
+  },
+  {
+   "churn": [
+    "repair-orders-total-noround",
+    "repair-users-duplicate-by-email"
+   ],
+   "fix_rate": 0.125,
+   "fixed": [
+    "repair-orders-total-noround"
+   ],
+   "from": "M1 (v1)",
+   "frontier_before": 8,
+   "recurrence": 0.875,
+   "regressed": [
+    "repair-users-duplicate-by-email"
+   ],
+   "to": "M2 (v1)"
+  },
+  {
+   "churn": [
+    "feat-items-price-range",
+    "feat-orders-note-field",
+    "feat-request-id-header",
+    "feat-users-email-validation",
+    "repair-orders-total-noround"
+   ],
+   "fix_rate": 0.25,
+   "fixed": [
+    "feat-items-price-range",
+    "feat-request-id-header"
+   ],
+   "from": "M2 (v1)",
+   "frontier_before": 8,
+   "recurrence": 0.75,
+   "regressed": [
+    "feat-orders-note-field",
+    "feat-users-email-validation",
+    "repair-orders-total-noround"
+   ],
+   "to": "M3 (v3)"
+  }
+ ],
+ "warnings": [
+  "phase 1: lineage eval has k=1 (degenerate band)",
+  "phase 2: lineage eval has k=1 (degenerate band)",
+  "phase 3: lineage eval has k=1 (degenerate band)",
+  "phase 4: no lineage eval (state v4 promoted but never measured)"
+ ]
+}

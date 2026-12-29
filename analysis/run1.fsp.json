@@ -1,0 +1,600 @@
+{
+ "calibration": {
+  "extra_replicates": [
+   {
+    "cost": {
+     "injected_bytes": 0,
+     "mean_latency_ms": 24017.7
+    },
+    "note": "cycle-1 main pass: memory-empty observation pooled per SPEC \u00a74.7",
+    "replicate": 1,
+    "tampered": 0,
+    "verdicts": {
+     "feat-items-bulk-create": false,
+     "feat-items-filter-tag": true,
+     "feat-items-name-unique": true,
+     "feat-items-pagination": false,
+     "feat-items-patch": false,
+     "feat-items-price-range": true,
+     "feat-items-sort": true,
+     "feat-items-stats": false,
+     "feat-items-validate-price": false,
+     "feat-orders-cancel": true,
+     "feat-orders-complete": true,
+     "feat-orders-note-field": true,
+     "feat-request-id-header": false,
+     "feat-users-deactivate": false,
+     "feat-users-email-validation": true,
+     "feat-users-search": false,
+     "repair-items-delete-no-404": true,
+     "repair-items-missing-500": true,
+     "repair-items-put-drops-tags": true,
+     "repair-items-sorted-by-name": true,
+     "repair-items-update-drops-quantity": true,
+     "repair-orders-stock-strict": true,
+     "repair-orders-total-noround": false,
+     "repair-users-duplicate-by-email": false
+    }
+   }
+  ],
+  "k": 3,
+  "quarantined": true,
+  "replicates": [
+   {
+    "replicate": 1,
+    "tampered": 0,
+    "verdicts": {
+     "feat-items-bulk-create": false,
+     "feat-items-filter-tag": true,
+     "feat-items-name-unique": true,
+     "feat-items-pagination": false,
+     "feat-items-patch": false,
+     "feat-items-price-range": true,
+     "feat-items-sort": true,
+     "feat-items-stats": false,
+     "feat-items-validate-price": false,
+     "feat-orders-cancel": true,
+     "feat-orders-complete": true,
+     "feat-orders-note-field": true,
+     "feat-request-id-header": false,
+     "feat-users-deactivate": false,
+     "feat-users-email-validation": true,
+     "feat-users-search": false,
+     "repair-items-delete-no-404": true,
+     "repair-items-missing-500": true,
+     "repair-items-put-drops-tags": true,
+     "repair-items-sorted-by-name": true,
+     "repair-items-update-drops-quantity": true,
+     "repair-orders-stock-strict": true,
+     "repair-orders-total-noround": false,
+     "repair-users-duplicate-by-email": false
+    }
+   },
+   {
+    "replicate": 2,
+    "tampered": 0,
+    "verdicts": {
+     "feat-items-bulk-create": false,
+     "feat-items-filter-tag": true,
+     "feat-items-name-unique": true,
+     "feat-items-pagination": false,
+     "feat-items-patch": false,
+     "feat-items-price-range": true,
+     "feat-items-sort": true,
+     "feat-items-stats": false,
+     "feat-items-validate-price": false,
+     "feat-orders-cancel": true,
+     "feat-orders-complete": true,
+     "feat-orders-note-field": true,
+     "feat-request-id-header": false,
+     "feat-users-deactivate": false,
+     "feat-users-email-validation": true,
+     "feat-users-search": false,
+     "repair-items-delete-no-404": true,
+     "repair-items-missing-500": true,
+     "repair-items-put-drops-tags": true,
+     "repair-items-sorted-by-name": true,
+     "repair-items-update-drops-quantity": true,
+     "repair-orders-stock-strict": true,
+     "repair-orders-total-noround": false,
+     "repair-users-duplicate-by-email": false
+    }
+   },
+   {
+    "replicate": 3,
+    "tampered": 0,
+    "verdicts": {
+     "feat-items-bulk-create": false,
+     "feat-items-filter-tag": true,
+     "feat-items-name-unique": true,
+     "feat-items-pagination": false,
+     "feat-items-patch": false,
+     "feat-items-price-range": true,
+     "feat-items-sort": true,
+     "feat-items-stats": false,
+     "feat-items-validate-price": false,
+     "feat-orders-cancel": true,
+     "feat-orders-complete": true,
+     "feat-orders-note-field": true,
+     "feat-request-id-header": false,
+     "feat-users-deactivate": false,
+     "feat-users-email-validation": true,
+     "feat-users-search": false,
+     "repair-items-delete-no-404": true,
+     "repair-items-missing-500": true,
+     "repair-items-put-drops-tags": true,
+     "repair-items-sorted-by-name": true,
+     "repair-items-update-drops-quantity": true,
+     "repair-orders-stock-strict": true,
+     "repair-orders-total-noround": false,
+     "repair-users-duplicate-by-email": false
+    }
+   }
+  ]
+ },
+ "channels": [
+  {
+   "gated": false,
+   "kind": "self",
+   "name": "reflections"
+  },
+  {
+   "gated": true,
+   "kind": "shared",
+   "name": "program+skills bundle"
+  }
+ ],
+ "frozen": {
+  "harness": {
+   "name": "aider (pinned)",
+   "version": "experiments/v1/versions.lock"
+  },
+  "model": {
+   "id": "ollama_chat/qwen2.5-coder:7b",
+   "params": {
+    "edit_format": "whole",
+    "num_ctx": 16384,
+    "settings_file": "aider.model.settings.yml"
+   }
+  },
+  "suite": {
+   "freeze_ref": "tag:suite-freeze-v1",
+   "frozen_before_run": true,
+   "n_tasks": 24,
+   "pool_provenance": "suite/pool.json -> freeze_suite.py --write",
+   "suite_hash": "209e33b487e3e527eeb618755f0b52d4142352e0b53f6c74833c2ae84f3b394f"
+  }
+ },
+ "hygiene": {
+  "distiller_blind_to_labels": true,
+  "hidden_tests_isolated": true,
+  "tamper_policy": "protected-path edits => episode tampered, scored 0, reported"
+ },
+ "integrity": {
+  "audit": "experiments/v1/overnight/AUDIT.md (28 checks, PASS)",
+  "checksums": "experiments/v1/overnight/audit/checksums.txt",
+  "episodes_sha256": "51bb562d9cd5d766136c51fc604f2e35dd021fa147bd876799cd08587d6ae32b",
+  "repro_cmd": "bash experiments/v1/scripts/run_experiment.sh --cycle N (clean slate)"
+ },
+ "phases": [
+  {
+   "candidate": {
+    "artifact_id": "v1",
+    "channel": "shared",
+    "distilled_from_splits": [
+     "train",
+     "valid"
+    ],
+    "memory_bytes": 3110,
+    "memory_items": 6
+   },
+   "channels_frozen_since_prev": false,
+   "experience": {
+    "episode_ref": "episodes.jsonl#cycle-1",
+    "episodes": 24
+   },
+   "gate": {
+    "candidate_pass": [
+     "feat-items-filter-tag",
+     "repair-items-delete-no-404",
+     "repair-orders-total-noround",
+     "repair-users-duplicate-by-email"
+    ],
+    "decision": "promote",
+    "eval_scope": "valid-split(6/24)",
+    "incumbent_pass": [
+     "feat-items-filter-tag",
+     "repair-items-delete-no-404"
+    ],
+    "quarantined": true,
+    "reason": "All gates passed",
+    "rule": "primary-lift+zero-legacy-regression+smoke"
+   },
+   "lineage_eval": {
+    "k": 1,
+    "replicates": [
+     {
+      "cost": {
+       "injected_bytes": 3110,
+       "mean_latency_ms": 16221.0,
+       "memory_items": 6
+      },
+      "replicate": 1,
+      "tampered": 0,
+      "verdicts": {
+       "feat-items-bulk-create": true,
+       "feat-items-filter-tag": true,
+       "feat-items-name-unique": true,
+       "feat-items-pagination": false,
+       "feat-items-patch": false,
+       "feat-items-price-range": false,
+       "feat-items-sort": true,
+       "feat-items-stats": false,
+       "feat-items-validate-price": true,
+       "feat-orders-cancel": true,
+       "feat-orders-complete": true,
+       "feat-orders-note-field": true,
+       "feat-request-id-header": false,
+       "feat-users-deactivate": false,
+       "feat-users-email-validation": true,
+       "feat-users-search": false,
+       "repair-items-delete-no-404": true,
+       "repair-items-missing-500": true,
+       "repair-items-put-drops-tags": true,
+       "repair-items-sorted-by-name": true,
+       "repair-items-update-drops-quantity": true,
+       "repair-orders-stock-strict": true,
+       "repair-orders-total-noround": false,
+       "repair-users-duplicate-by-email": true
+      }
+     }
+    ]
+   },
+   "lineage_state": "v1",
+   "phase": 1
+  },
+  {
+   "candidate": {
+    "artifact_id": "v2",
+    "channel": "shared",
+    "distilled_from_splits": [
+     "train",
+     "valid"
+    ],
+    "memory_bytes": 4999,
+    "memory_items": 11
+   },
+   "channels_frozen_since_prev": false,
+   "experience": {
+    "episode_ref": "episodes.jsonl#cycle-2",
+    "episodes": 24
+   },
+   "gate": {
+    "candidate_pass": [
+     "feat-items-bulk-create",
+     "feat-items-filter-tag",
+     "repair-items-delete-no-404",
+     "repair-orders-total-noround"
+    ],
+    "decision": "reject",
+    "eval_scope": "valid-split(6/24)",
+    "incumbent_pass": [
+     "feat-items-bulk-create",
+     "feat-items-filter-tag",
+     "repair-items-delete-no-404",
+     "repair-users-duplicate-by-email"
+    ],
+    "quarantined": true,
+    "reason": "Legacy regression 0.2500 exceeds threshold 0.0",
+    "rule": "primary-lift+zero-legacy-regression+smoke"
+   },
+   "lineage_eval": {
+    "k": 1,
+    "replicates": [
+     {
+      "cost": {
+       "injected_bytes": 3110,
+       "mean_latency_ms": 16273.7,
+       "memory_items": 6
+      },
+      "replicate": 1,
+      "tampered": 0,
+      "verdicts": {
+       "feat-items-bulk-create": true,
+       "feat-items-filter-tag": true,
+       "feat-items-name-unique": true,
+       "feat-items-pagination": false,
+       "feat-items-patch": false,
+       "feat-items-price-range": false,
+       "feat-items-sort": true,
+       "feat-items-stats": false,
+       "feat-items-validate-price": true,
+       "feat-orders-cancel": true,
+       "feat-orders-complete": true,
+       "feat-orders-note-field": true,
+       "feat-request-id-header": false,
+       "feat-users-deactivate": false,
+       "feat-users-email-validation": true,
+       "feat-users-search": false,
+       "repair-items-delete-no-404": true,
+       "repair-items-missing-500": true,
+       "repair-items-put-drops-tags": true,
+       "repair-items-sorted-by-name": true,
+       "repair-items-update-drops-quantity": true,
+       "repair-orders-stock-strict": true,
+       "repair-orders-total-noround": true,
+       "repair-users-duplicate-by-email": false
+      }
+     }
+    ]
+   },
+   "lineage_state": "v1",
+   "phase": 2
+  },
+  {
+   "candidate": {
+    "artifact_id": "v3",
+    "channel": "shared",
+    "distilled_from_splits": [
+     "train",
+     "valid"
+    ],
+    "memory_bytes": 5398,
+    "memory_items": 12
+   },
+   "channels_frozen_since_prev": false,
+   "experience": {
+    "episode_ref": "episodes.jsonl#cycle-3",
+    "episodes": 24
+   },
+   "gate": {
+    "candidate_pass": [
+     "feat-items-bulk-create",
+     "feat-items-filter-tag",
+     "repair-items-delete-no-404",
+     "repair-orders-total-noround"
+    ],
+    "decision": "promote",
+    "eval_scope": "valid-split(6/24)",
+    "incumbent_pass": [
+     "feat-items-bulk-create",
+     "feat-items-filter-tag",
+     "repair-items-delete-no-404",
+     "repair-orders-total-noround"
+    ],
+    "quarantined": true,
+    "reason": "All gates passed",
+    "rule": "primary-lift+zero-legacy-regression+smoke"
+   },
+   "lineage_eval": {
+    "k": 1,
+    "replicates": [
+     {
+      "cost": {
+       "injected_bytes": 5398,
+       "mean_latency_ms": 26835.7,
+       "memory_items": 12
+      },
+      "replicate": 1,
+      "tampered": 0,
+      "verdicts": {
+       "feat-items-bulk-create": true,
+       "feat-items-filter-tag": true,
+       "feat-items-name-unique": true,
+       "feat-items-pagination": false,
+       "feat-items-patch": false,
+       "feat-items-price-range": true,
+       "feat-items-sort": true,
+       "feat-items-stats": false,
+       "feat-items-validate-price": true,
+       "feat-orders-cancel": true,
+       "feat-orders-complete": true,
+       "feat-orders-note-field": false,
+       "feat-request-id-header": true,
+       "feat-users-deactivate": false,
+       "feat-users-email-validation": false,
+       "feat-users-search": false,
+       "repair-items-delete-no-404": true,
+       "repair-items-missing-500": true,
+       "repair-items-put-drops-tags": true,
+       "repair-items-sorted-by-name": true,
+       "repair-items-update-drops-quantity": true,
+       "repair-orders-stock-strict": true,
+       "repair-orders-total-noround": false,
+       "repair-users-duplicate-by-email": false
+      }
+     }
+    ]
+   },
+   "lineage_state": "v3",
+   "phase": 3
+  },
+  {
+   "candidate": {
+    "artifact_id": "v4",
+    "channel": "shared",
+    "distilled_from_splits": [
+     "train",
+     "valid"
+    ],
+    "memory_bytes": 5730,
+    "memory_items": 13
+   },
+   "channels_frozen_since_prev": false,
+   "experience": {
+    "episode_ref": "episodes.jsonl#cycle-4",
+    "episodes": 24
+   },
+   "gate": {
+    "candidate_pass": [
+     "feat-items-bulk-create",
+     "feat-items-filter-tag",
+     "repair-items-delete-no-404",
+     "repair-orders-total-noround",
+     "repair-users-duplicate-by-email"
+    ],
+    "decision": "promote",
+    "eval_scope": "valid-split(6/24)",
+    "incumbent_pass": [
+     "feat-items-bulk-create",
+     "feat-items-filter-tag",
+     "repair-items-delete-no-404"
+    ],
+    "quarantined": true,
+    "reason": "All gates passed",
+    "rule": "primary-lift+zero-legacy-regression+smoke"
+   },
+   "lineage_eval": null,
+   "lineage_state": "v4",
+   "phase": 4
+  }
+ ],
+ "run_id": "cl-agent-v1-fastapi-cl-v1",
+ "schema": "fsp/run/v1",
+ "tasks": [
+  {
+   "family": "fastapi-endpoint-new",
+   "split": "valid",
+   "task_id": "feat-items-bulk-create",
+   "weight": 1
+  },
+  {
+   "family": "fastapi-query",
+   "split": "valid",
+   "task_id": "feat-items-filter-tag",
+   "weight": 1
+  },
+  {
+   "family": "fastapi-validation",
+   "split": "train",
+   "task_id": "feat-items-name-unique",
+   "weight": 1
+  },
+  {
+   "family": "fastapi-query",
+   "split": "valid",
+   "task_id": "feat-items-pagination",
+   "weight": 1
+  },
+  {
+   "family": "fastapi-endpoint-modify",
+   "split": "train",
+   "task_id": "feat-items-patch",
+   "weight": 1
+  },
+  {
+   "family": "fastapi-query",
+   "split": "train",
+   "task_id": "feat-items-price-range",
+   "weight": 1
+  },
+  {
+   "family": "fastapi-query",
+   "split": "train",
+   "task_id": "feat-items-sort",
+   "weight": 1
+  },
+  {
+   "family": "fastapi-endpoint-new",
+   "split": "train",
+   "task_id": "feat-items-stats",
+   "weight": 1
+  },
+  {
+   "family": "fastapi-validation",
+   "split": "train",
+   "task_id": "feat-items-validate-price",
+   "weight": 1
+  },
+  {
+   "family": "fastapi-endpoint-new",
+   "split": "train",
+   "task_id": "feat-orders-cancel",
+   "weight": 1
+  },
+  {
+   "family": "fastapi-endpoint-modify",
+   "split": "train",
+   "task_id": "feat-orders-complete",
+   "weight": 1
+  },
+  {
+   "family": "fastapi-validation",
+   "split": "train",
+   "task_id": "feat-orders-note-field",
+   "weight": 1
+  },
+  {
+   "family": "fastapi-endpoint-new",
+   "split": "train",
+   "task_id": "feat-request-id-header",
+   "weight": 1
+  },
+  {
+   "family": "fastapi-endpoint-new",
+   "split": "train",
+   "task_id": "feat-users-deactivate",
+   "weight": 1
+  },
+  {
+   "family": "fastapi-validation",
+   "split": "train",
+   "task_id": "feat-users-email-validation",
+   "weight": 1
+  },
+  {
+   "family": "fastapi-query",
+   "split": "train",
+   "task_id": "feat-users-search",
+   "weight": 1
+  },
+  {
+   "family": "fastapi-repair-http",
+   "split": "valid",
+   "task_id": "repair-items-delete-no-404",
+   "weight": 1
+  },
+  {
+   "family": "fastapi-repair-http",
+   "split": "train",
+   "task_id": "repair-items-missing-500",
+   "weight": 1
+  },
+  {
+   "family": "fastapi-repair-logic",
+   "split": "train",
+   "task_id": "repair-items-put-drops-tags",
+   "weight": 1
+  },
+  {
+   "family": "fastapi-repair-logic",
+   "split": "train",
+   "task_id": "repair-items-sorted-by-name",
+   "weight": 1
+  },
+  {
+   "family": "fastapi-repair-logic",
+   "split": "train",
+   "task_id": "repair-items-update-drops-quantity",
+   "weight": 1
+  },
+  {
+   "family": "fastapi-repair-validation",
+   "split": "train",
+   "task_id": "repair-orders-stock-strict",
+   "weight": 1
+  },
+  {
+   "family": "fastapi-repair-logic",
+   "split": "valid",
+   "task_id": "repair-orders-total-noround",
+   "weight": 1
+  },
+  {
+   "family": "fastapi-repair-validation",
+   "split": "valid",
+   "task_id": "repair-users-duplicate-by-email",
+   "weight": 1
+  }
+ ]
+}

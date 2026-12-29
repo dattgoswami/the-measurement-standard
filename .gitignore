@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+
+# private working notes
+/prompts/
+/paper/
+/PLAN.md
+/LOG.md
+*.egg-info/
+.venv/
+.DS_Store
