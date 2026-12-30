@@ -418,9 +418,11 @@ PASS/FAIL/NA per rule with evidence pointers.
   published. Improvement is claimed only above this band (§4.1).
 - **L6 — Gated promotion with full-suite veto.** Promotion decisions follow a
   pre-published rule; the regression veto MUST be computed over the full
-  frozen suite (or the full eval split), not a subset. *(Run-1's cycle-4
-  regressions passed through a 6-task gate window — legal under run-1's rules,
-  illegal under FSP-1. The lesson is codified, not hidden.)*
+  frozen suite (or the full eval split), not a subset. *(Two of run-1's three
+  cycle-4 regressions fell outside its 6-task gate window — legal under
+  run-1's rules, illegal under FSP-1. The third was inside the window and
+  passed the gate's single run, so wider scope alone would not have caught
+  it.)*
 - **L7 — Quarantine.** Gate and calibration episodes never feed distillation,
   reflections, or any channel.
 - **L8 — Label hygiene.** Distillers and memory writers see checker evidence
@@ -449,7 +451,9 @@ deviations listed. Run-1's grade (as emitted by `fsp legality`): PASS on
 L1–L5 and L7–L12 — with L9 carrying the note that its ungated self channel
 (per-task reflections) makes states non-replicable and caps every transfer
 claim at T1 — and PARTIAL on L6: the gate veto was scoped to a 6-task valid
-window, so cycle-4's regressions on train-split tasks were invisible to it.
+window, so two of cycle-4's three regressions, both on train-split tasks, were
+invisible to it. The third, `repair-orders-total-noround`, was in the window: it
+passed the gate's single run and then failed in the cycle.
 Verdict: **not legal** under FSP-1, by one deviation — and that deviation is
 the lesson the rule encodes. (The learning-layer implementation, with its
 full-suite veto and single gated channel, grades legal.)

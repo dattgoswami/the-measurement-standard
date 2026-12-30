@@ -21,7 +21,7 @@ identical underlying episodes:
 | Transfer? | **FWT +0.490** ("strong") | **T1 only** (repeat-encounter): channels conflated by an ungated self-memory channel; nothing above the pretrained floor is attributable to shared skills |
 | Plasticity? | ratio 1.071 ("healthy") | π: 30% → 12.5% → 25% with regressions 1→1→3 and latency +65%; **saturation streak 3/3 → detector FIRES** |
 | Was the gate worth it? | (no concept) | ΔG for the one REJECT: **1 regression avoided, 0 lift forgone** |
-| Is the run comparable? | (no concept) | **NOT LEGAL** under FSP-1: L6 PARTIAL (6-task gate window let cycle-4's 3 regressions through) |
+| Is the run comparable? | (no concept) | **NOT LEGAL** under FSP-1: L6 PARTIAL (the 6-task gate window could not see 2 of cycle-4's 3 regressions) |
 
 Every naive number is mechanically diagnosed (SPEC.md Appendix A) and
 reproduced to the digit in `tests/test_naive.py` from 4-decimal-rounded
@@ -64,13 +64,18 @@ response the protocol prescribes.
 
 ## Gate blind spot (why L6 exists)
 
-Cycle 4 regressed 3 train-split tasks (`feat-orders-note-field` 1.0→0.4 with
-latency 22s→216s, `feat-users-email-validation` 1.0→0.92, and
-`repair-orders-total-noround`) **through a passing gate**, because the gate's
-regression veto only saw the 6-task valid split. FSP-1 L6 makes the veto
-scope full-suite; the learning-layer gate already implements this and grades
-legal. The failure is visible, named, and now illegal — that is what a
-measurement standard is for.
+Cycle 4 regressed 3 tasks **through a passing gate**, for two different reasons:
+
+- **Outside the window.** `feat-orders-note-field` (1.0→0.4, latency 22s→216s)
+  and `feat-users-email-validation` (1.0→0.92) are train-split tasks, and the
+  gate's regression veto only saw the 6-task valid split. FSP-1 L6 makes the
+  veto scope full-suite; the learning-layer gate already implements this and
+  grades legal.
+- **Inside the window, but run once.** `repair-orders-total-noround` is one of
+  the 6 valid tasks. It passed the gate's single run and then failed in the
+  cycle, so a wider window would not have caught it. One run cannot tell a
+  stable pass from a lucky one; that takes replicates at the gate, not more
+  scope.
 
 ## Reproduce all of this
 
